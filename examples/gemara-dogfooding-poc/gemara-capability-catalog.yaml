@@ -1,0 +1,45 @@
+title: Gemara Specifications Capability Catalog (POC)
+metadata:
+  id: GEMARA-SELF-CAPABILITY-CATALOG-POC
+  type: CapabilityCatalog
+  gemara-version: "1.1.0"
+  version: "0.1.0"
+  description: >
+    Proof-of-concept capability catalog describing core capabilities of the
+    gemaraproj/gemara specifications repository, authored as part of an LFX
+    mentorship dogfooding pre-work sample.
+  author:
+    id: ravindra-RKB
+    name: Ravindra Kumar Bundela
+    type: Human
+groups:
+  - id: schema-validation
+    title: Schema Definition & Validation
+    description: >
+      Capabilities for defining machine-readable GRC artifacts in CUE and
+      validating YAML/JSON payloads against them.
+  - id: contract-projection
+    title: Contract Projection & Compatibility
+    description: >
+      Capabilities for projecting CUE schemas into downstream formats and
+      preventing silent breaking changes.
+capabilities:
+  - id: CAP-CUE-VALIDATION
+    title: CUE Schema Payload Validation
+    description: >
+      Validates Gemara YAML and JSON artifacts against the canonical CUE
+      definitions using cue vet and the fixtures.yaml test harness.
+    group: schema-validation
+  - id: CAP-OPENAPI-PROJECTION
+    title: OpenAPI Specification Projection
+    description: >
+      Converts CUE schema definitions and @gemara directives into a standard
+      OpenAPI specification and schema manifest via cmd/ cue2openapi.
+    group: contract-projection
+  - id: CAP-BREAKING-CHECK
+    title: Backward-Compatibility Verification
+    description: >
+      Compares the projected OpenAPI specification against the latest v1
+      release baseline using oasdiff to detect consumer- or producer-breaking
+      changes before merge.
+    group: contract-projection
