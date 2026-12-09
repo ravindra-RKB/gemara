@@ -50,5 +50,9 @@ package gemara
 // Lifecycle represents the lifecycle state of a guideline, control, or assessment requirement
 #Lifecycle: *"Active" | "Draft" | "Deprecated" | "Retired" @go(-)
 
-// ConfidenceLevel indicates the evaluator's confidence level in an assessment result.
+// ConfidenceLevel indicates a producer's estimate of confidence in an assessment result
+// (AssessmentLog) or in the accuracy of a framework mapping (MappingTarget).
+//
+// Values are producer-local by default and MUST NOT be compared or aggregated across
+// distinct producers unless they share a stated calibration basis.
 #ConfidenceLevel: "Undetermined" | "Low" | "Medium" | "High" @go(-)
