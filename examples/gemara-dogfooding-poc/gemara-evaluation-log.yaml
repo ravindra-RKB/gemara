@@ -41,7 +41,7 @@ evaluations:
 
       - requirement:
           entry-id: GEMARA-CI-01.02
-        description: Validate dogfooding PoC YAML artifacts against root CUE schemas.
+        description: Validate dogfooding POC YAML artifacts against root CUE schemas.
         result: Passed
         message: CapabilityCatalog, ControlCatalog, Policy, and EvaluationLog validated with cue vet.
         applicability:

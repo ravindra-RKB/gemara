@@ -47,8 +47,8 @@ if ($LASTEXITCODE -eq 0) {
 }
 Pop-Location
 
-Write-Host "`n=== Step 4: Dogfooding PoC Summary ===" -ForegroundColor Cyan
+Write-Host "`n=== Step 4: Dogfooding POC Summary ===" -ForegroundColor Cyan
 Write-Host "  - Friction Log items : 7 (2 High, 3 Medium, 2 Low) -> poc/FRICTION_LOG.md"
 Write-Host "  - Validated chain    : CapabilityCatalog -> ControlCatalog -> Policy -> EvaluationLog"
-Write-Host "  - Fixture manifest   : 4 PoC artifacts registered in test/test-data/fixtures.yaml"
+Write-Host "  - Fixture manifest   : 4 POC artifacts registered in test/test-data/fixtures.yaml"
 Write-Host "  - Status             : READY FOR DEMO`n" -ForegroundColor Green

@@ -2,7 +2,7 @@
 
 This directory contains the pre-mentorship Proof of Concept for **Dogfooding Gemara's Onboarding** on `gemaraproj/gemara`.
 
-## What This PoC Demonstrates
+## What This POC Demonstrates
 
 1. **Newcomer Friction Log (`poc/FRICTION_LOG.md`)**: Real onboarding, Windows/Linux build, and documentation issues observed on `gemaraproj/gemara`, ranked by severity.
 2. **End-to-End Self-Describing Chain**: Validated Gemara YAML artifacts modeling `gemaraproj/gemara` itself:

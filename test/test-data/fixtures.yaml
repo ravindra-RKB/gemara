@@ -22,25 +22,25 @@ fixtures:
 
   - files: [examples/gemara-dogfooding-poc/gemara-capability-catalog.yaml]
     definition: '#CapabilityCatalog'
-    description: 'valid Gemara dogfooding PoC capability catalog'
+    description: 'valid Gemara dogfooding POC capability catalog'
     schema:
       expect: ok
 
   - files: [examples/gemara-dogfooding-poc/gemara-control-catalog.yaml]
     definition: '#ControlCatalog'
-    description: 'valid Gemara dogfooding PoC control catalog'
+    description: 'valid Gemara dogfooding POC control catalog'
     schema:
       expect: ok
 
   - files: [examples/gemara-dogfooding-poc/gemara-evaluation-log.yaml]
     definition: '#EvaluationLog'
-    description: 'valid Gemara dogfooding PoC evaluation log'
+    description: 'valid Gemara dogfooding POC evaluation log'
     schema:
       expect: ok
 
   - files: [examples/gemara-dogfooding-poc/gemara-policy.yaml]
     definition: '#Policy'
-    description: 'valid Gemara dogfooding PoC policy'
+    description: 'valid Gemara dogfooding POC policy'
     schema:
       expect: ok
 
