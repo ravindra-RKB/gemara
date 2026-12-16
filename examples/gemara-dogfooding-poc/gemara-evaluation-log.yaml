@@ -1,0 +1,64 @@
+metadata:
+  id: GEMARA-SELF-EVAL-POC
+  type: EvaluationLog
+  gemara-version: "1.1.0"
+  version: "0.1.0"
+  description: >
+    Sample local evaluation log from dogfooding gemaraproj/gemara controls on
+    Windows 11, demonstrating Passed, Failed, and Not Run assessment states.
+  author:
+    id: ravindra-RKB
+    name: Ravindra Kumar Bundela
+    type: Human
+
+result: Needs Review
+
+target:
+  id: gemaraproj-gemara
+  name: gemaraproj/gemara (local working tree)
+  type: Software
+
+evaluations:
+  - name: schema-and-projection-verification
+    control:
+      reference-id: GEMARA-SELF-CONTROL-CATALOG-POC
+      entry-id: GEMARA-CI-01
+    result: Needs Review
+    message: Local schema and fixture tests passed; offline breaking-check was not run.
+    assessment-logs:
+      - requirement:
+          entry-id: GEMARA-CI-01.01
+        description: Verify all positive and negative fixtures pass in test/ go test ./...
+        result: Passed
+        message: All schema and manifest fixture tests passed in test/.
+        applicability:
+          - ContributorLocal
+        steps:
+          - cd test && go test ./...
+        steps-executed: 1
+        start: 2026-12-16T14:00:00Z
+        end: 2026-12-16T14:00:04Z
+
+      - requirement:
+          entry-id: GEMARA-CI-01.02
+        description: Validate dogfooding PoC YAML artifacts against root CUE schemas.
+        result: Passed
+        message: CapabilityCatalog, ControlCatalog, Policy, and EvaluationLog validated with cue vet.
+        applicability:
+          - ContributorLocal
+        steps:
+          - cue vet -c -d '#ControlCatalog' . examples/gemara-dogfooding-poc/gemara-control-catalog.yaml
+        steps-executed: 1
+        start: 2026-12-16T14:00:05Z
+        end: 2026-12-16T14:00:06Z
+
+      - requirement:
+          entry-id: GEMARA-CI-02.02
+        description: Compare projected OpenAPI spec against latest v1 release baseline via gh + oasdiff.
+        result: Not Run
+        message: Skipped in offline local run because gh CLI release baseline download requires network access.
+        applicability:
+          - MergeGateCI
+        steps:
+          - make breaking-check
+        steps-executed: 0

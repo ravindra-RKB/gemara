@@ -1,0 +1,100 @@
+title: Gemara Specifications Control Catalog (POC)
+metadata:
+  id: GEMARA-SELF-CONTROL-CATALOG-POC
+  type: ControlCatalog
+  gemara-version: "1.1.0"
+  version: "0.1.0"
+  description: >
+    Proof-of-concept control catalog modeling CI self-checks and contributor
+    verification controls for gemaraproj/gemara, reusing OSPS Baseline concepts
+    where applicable.
+  author:
+    id: ravindra-RKB
+    name: Ravindra Kumar Bundela
+    type: Human
+  applicability-groups:
+    - id: ContributorLocal
+      title: Contributor Local Verification
+      description: Checks run locally by contributors before opening a pull request.
+    - id: MergeGateCI
+      title: Pull Request CI Gate
+      description: Automated checks enforced on every pull request in GitHub Actions.
+  mapping-references:
+    - id: OSPS-B
+      title: Open Source Project Security Baseline
+      version: "1.0.0"
+      url: https://baseline.openssf.org/
+
+groups:
+  - id: schema-integrity
+    title: Schema Integrity & Fixture Parity
+    description: Controls ensuring CUE schemas and YAML/JSON fixtures remain valid and synchronized.
+  - id: contract-evolution
+    title: Contract Projection & Compatibility
+    description: Controls ensuring OpenAPI projections do not drift or introduce silent breaking changes.
+
+controls:
+  - id: GEMARA-CI-01
+    title: CUE Schema and Declarative Fixture Validation
+    objective: >
+      Verify that all CUE definitions compile cleanly and all positive and
+      negative fixtures in test/test-data/ match their expected outcomes in
+      fixtures.yaml.
+    group: schema-integrity
+    guidelines:
+      - reference-id: OSPS-B
+        entries:
+          - reference-id: OSPS-QA-07
+    assessment-requirements:
+      - id: GEMARA-CI-01.01
+        text: >
+          The repository MUST execute go test ./... in test/ and confirm all
+          registered positive and negative fixtures pass without skipping.
+        applicability:
+          - ContributorLocal
+          - MergeGateCI
+        recommendation: >
+          Run `cd test && go test ./...` locally before pushing, and keep
+          test/test-data/fixtures.yaml updated for every new fixture.
+      - id: GEMARA-CI-01.02
+        text: >
+          The repository MUST validate dogfooded Gemara YAML artifacts against
+          their CUE definitions using `cue vet`.
+        applicability:
+          - ContributorLocal
+          - MergeGateCI
+        recommendation: >
+          Run `cue vet -c -d '#<Def>' . <artifact.yaml>` on every self-describing
+          catalog, policy, or log artifact.
+
+  - id: GEMARA-CI-02
+    title: OpenAPI Projection Parity and Breaking-Change Detection
+    objective: >
+      Ensure CUE-to-OpenAPI projection remains deterministic and that v1
+      consumer-breaking changes are detected via oasdiff unless explicitly
+      allowlisted.
+    group: contract-evolution
+    guidelines:
+      - reference-id: OSPS-B
+        entries:
+          - reference-id: OSPS-BR-01
+    assessment-requirements:
+      - id: GEMARA-CI-02.01
+        text: >
+          The repository MUST execute go test ./... in cmd/ to verify OpenAPI
+          golden document parity and CLI diff error paths.
+        applicability:
+          - ContributorLocal
+          - MergeGateCI
+        recommendation: >
+          Run `cd cmd && go test ./...` and ensure line endings on golden files
+          match LF expectations across Windows and Linux.
+      - id: GEMARA-CI-02.02
+        text: >
+          Schema changes MUST be compared against the latest v1 release baseline
+          using `make breaking-check` before release.
+        applicability:
+          - MergeGateCI
+        recommendation: >
+          Ensure `gh` CLI and `oasdiff` are available in CI and document any
+          intentional exceptions in `.oasdiff-allow`.

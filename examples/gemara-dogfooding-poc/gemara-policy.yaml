@@ -1,0 +1,77 @@
+metadata:
+  id: GEMARA-SELF-POLICY-POC
+  type: Policy
+  gemara-version: "1.1.0"
+  version: "0.1.0"
+  description: >
+    Proof-of-concept adopting policy applying Gemara self-verification controls
+    to the gemaraproj/gemara repository.
+  author:
+    id: ravindra-RKB
+    name: Ravindra Kumar Bundela
+    type: Human
+  mapping-references:
+    - id: GEMARA-SELF-CONTROL-CATALOG-POC
+      title: Gemara Specifications Control Catalog (POC)
+      version: "0.1.0"
+      url: https://github.com/gemaraproj/gemara
+
+title: Gemara Repository Self-Verification Policy (POC)
+
+stakeholders:
+  parties:
+    - id: maintainers
+      name: Gemara Maintainers
+      type: Human
+    - id: contributors
+      name: Gemara Contributors
+      type: Human
+  roles:
+    - id: maintainer
+      title: Repository Maintainer
+    - id: contributor
+      title: Code and Schema Contributor
+  assignments:
+    - role-id: maintainer
+      party-ids: [maintainers]
+    - role-id: contributor
+      party-ids: [contributors]
+
+contacts:
+  responsible:
+    - contributor
+  accountable:
+    - maintainer
+
+scope:
+  in:
+    technologies:
+      - "CUE"
+      - "Go"
+      - "GitHub Actions"
+      - "OpenAPI"
+
+imports:
+  catalogs:
+    - reference-id: GEMARA-SELF-CONTROL-CATALOG-POC
+      constraints:
+        - id: self-ci-constraint
+          target-id: GEMARA-CI-01
+          text: All schema PRs must pass test/ and cmd/ verification suites before review.
+
+adherence:
+  evaluation-methods:
+    - id: EV-LOCAL-GO-TEST
+      type: Behavioral
+      mode: Automated
+      description: Run Go schema fixture tests (test/) and CLI projection tests (cmd/).
+    - id: EV-CUE-VET
+      type: Behavioral
+      mode: Automated
+      description: Validate YAML artifacts directly against root CUE definitions via cue vet.
+  enforcement-methods:
+    - id: EM-PR-CI-GATE
+      type: Gate
+      mode: Automated
+      description: Block pull request merge when schema or projection checks fail in GitHub Actions.
+  non-compliance: Failed checks block PR merge until fixtures, golden projections, or allowlists are resolved.

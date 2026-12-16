@@ -20,6 +20,30 @@ fixtures:
     schema:
       expect: ok
 
+  - files: [examples/gemara-dogfooding-poc/gemara-capability-catalog.yaml]
+    definition: '#CapabilityCatalog'
+    description: 'valid Gemara dogfooding PoC capability catalog'
+    schema:
+      expect: ok
+
+  - files: [examples/gemara-dogfooding-poc/gemara-control-catalog.yaml]
+    definition: '#ControlCatalog'
+    description: 'valid Gemara dogfooding PoC control catalog'
+    schema:
+      expect: ok
+
+  - files: [examples/gemara-dogfooding-poc/gemara-evaluation-log.yaml]
+    definition: '#EvaluationLog'
+    description: 'valid Gemara dogfooding PoC evaluation log'
+    schema:
+      expect: ok
+
+  - files: [examples/gemara-dogfooding-poc/gemara-policy.yaml]
+    definition: '#Policy'
+    description: 'valid Gemara dogfooding PoC policy'
+    schema:
+      expect: ok
+
   - files: [test/test-data/bad-audit-log-duplicate-result-id.yaml]
     definition: '#AuditLog'
     description: 'audit log with duplicate result id'
